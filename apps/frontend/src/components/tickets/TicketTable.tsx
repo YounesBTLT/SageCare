@@ -1,0 +1,1 @@
+import type { ReactNode } from "react"; export function TicketTable({ children }: { children: ReactNode }) { return <div className="max-w-full overflow-x-auto bg-white rounded-2xl border border-slate-200">{children}</div>; }

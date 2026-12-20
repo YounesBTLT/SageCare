@@ -1,0 +1,3 @@
+import { beforeEach,describe,expect,it,vi } from "vitest";
+import { ticketHistoryService } from "@/services/ticketHistoryService";
+describe("ticketHistoryService",()=>{beforeEach(()=>vi.stubGlobal("fetch",vi.fn().mockResolvedValue(new Response(JSON.stringify({items:[],page:1,page_size:20,total:0,total_pages:0}),{status:200,headers:{"Content-Type":"application/json"}}))));it("appelle le bon endpoint et le filtre public",async()=>{await ticketHistoryService.list("abc",{page:1,public_only:true});expect(String(vi.mocked(fetch).mock.calls[0][0])).toContain("/tickets/abc/history?page=1&public_only=true")});});

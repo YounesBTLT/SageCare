@@ -1,0 +1,1 @@
+import{useLocation}from"react-router";import{TicketListView}from"@/components/tickets/TicketListView";export function TechnicianTicketsPage(){const{pathname}=useLocation();return <TicketListView role="technician" assignedOnly={pathname.endsWith("/assigned")}/>}

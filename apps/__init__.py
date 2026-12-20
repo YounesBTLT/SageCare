@@ -1,0 +1,1 @@
+"""Applications déployables de SageCare."""

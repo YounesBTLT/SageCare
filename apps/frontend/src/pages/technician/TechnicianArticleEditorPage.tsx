@@ -1,0 +1,1 @@
+import{PlaceholderPage}from"@/components/common/PlaceholderPage";export function TechnicianArticleEditorPage({create=false}:{create?:boolean}){return <PlaceholderPage title={create?"Nouvel article":"Modification d’article"} description="L’API actuelle permet uniquement la consultation des articles Sage. Cette action est donc indisponible."/>}

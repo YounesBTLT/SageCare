@@ -1,0 +1,2 @@
+import { Link } from "react-router"; import { PlaceholderPage } from "@/components/common/PlaceholderPage";
+export function AccessDeniedPage() { return <PlaceholderPage title="Accès refusé" description="Votre profil ne permet pas d’accéder à cette ressource."><Link className="inline-block mt-5 text-sm font-semibold text-[#1B4F8A] hover:underline" to="/login">Retour à la connexion</Link></PlaceholderPage>; }

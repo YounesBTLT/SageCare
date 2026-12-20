@@ -1,0 +1,7 @@
+export const MAX_ATTACHMENT_SIZE_MB=15;
+export const MAX_ATTACHMENT_SIZE_BYTES=MAX_ATTACHMENT_SIZE_MB*1024*1024;
+export const ALLOWED_ATTACHMENT_EXTENSIONS=[".pdf",".png",".jpg",".jpeg",".txt",".log",".csv",".docx",".xlsx"] as const;
+export const ATTACHMENT_ACCEPT=ALLOWED_ATTACHMENT_EXTENSIONS.join(",");
+export function formatFileSize(value:number|null|undefined){if(value===null||value===undefined||!Number.isFinite(value)||value<0)return "Taille inconnue";if(value===0)return "0 o";const units=["o","Ko","Mo","Go","To"];const index=Math.min(Math.floor(Math.log(value)/Math.log(1024)),units.length-1);const amount=value/1024**index;return `${Number(amount.toFixed(amount>=10||index===0?0:1))} ${units[index]}`;}
+export function validateAttachment(file:File):string|null{const dot=file.name.lastIndexOf(".");const extension=dot>=0?file.name.slice(dot).toLowerCase():"";if(!ALLOWED_ATTACHMENT_EXTENSIONS.includes(extension as typeof ALLOWED_ATTACHMENT_EXTENSIONS[number]))return "Ce type de fichier n’est pas autorisé.";if(file.size===0)return "Le fichier est vide.";if(file.size>MAX_ATTACHMENT_SIZE_BYTES)return `Le fichier dépasse la taille maximale autorisée de ${MAX_ATTACHMENT_SIZE_MB} Mo.`;return null;}
+export function attachmentKind(extension:string|null,mime:string){if(extension===".pdf")return"PDF";if(mime.startsWith("image/"))return"Image";if(extension===".docx")return"Document";if(extension===".xlsx"||extension===".csv")return"Tableur";if([".txt",".log"].includes(extension||""))return"Texte";return"Fichier";}

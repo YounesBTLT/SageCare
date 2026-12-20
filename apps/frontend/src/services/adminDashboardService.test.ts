@@ -1,0 +1,2 @@
+import{beforeEach,describe,expect,it,vi}from"vitest";import{adminDashboardService}from"./adminDashboardService";
+describe("adminDashboardService",()=>{beforeEach(()=>vi.stubGlobal("fetch",vi.fn().mockResolvedValue(new Response(JSON.stringify({}),{status:200,headers:{"Content-Type":"application/json"}}))));it("demande une agrégation serveur pour la période",async()=>{await adminDashboardService.getAdminDashboard(30);expect(String(vi.mocked(fetch).mock.calls[0][0])).toContain("/admin/dashboard?days=30")})});

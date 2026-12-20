@@ -1,0 +1,2 @@
+import { Link } from "react-router";
+export function TechnicianTicketNotFound() { return <div className="p-6 flex min-h-[60vh] items-center justify-center text-center"><div><h1 className="text-xl font-bold text-slate-800 mb-2">Ticket introuvable</h1><p className="text-sm text-slate-500 mb-6">Ce ticket n’existe pas ou n’est plus disponible.</p><Link to="/technician/tickets" className="inline-flex bg-[#1B4F8A] text-white px-5 py-2.5 rounded-xl text-xs font-semibold">Retour aux tickets</Link></div></div>; }

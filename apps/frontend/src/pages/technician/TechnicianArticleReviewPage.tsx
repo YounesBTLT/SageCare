@@ -1,0 +1,1 @@
+import{PlaceholderPage}from"@/components/common/PlaceholderPage";export function TechnicianArticleReviewPage(){return <PlaceholderPage title="Révision d’article" description="Aucun workflow de validation d’article n’est exposé par l’API actuelle."/>}

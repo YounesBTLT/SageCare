@@ -1,0 +1,1 @@
+import { Inbox } from "lucide-react"; export function EmptyState({ message = "Aucun résultat" }: { message?: string }) { return <div className="p-10 text-center text-sm text-slate-500"><Inbox className="mx-auto mb-3 text-slate-300" /><p>{message}</p></div>; }

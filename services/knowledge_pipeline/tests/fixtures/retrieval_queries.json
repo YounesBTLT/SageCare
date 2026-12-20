@@ -1,0 +1,23 @@
+[
+  {
+    "query": "Comment résoudre l’erreur index -2236 ?",
+    "expected_terms": ["index", "2236"],
+    "expected_product": "Sage 100",
+    "top_k": 5
+  },
+  {
+    "query": "Le bilan d’ouverture est déséquilibré",
+    "expected_terms": ["bilan", "ouverture"],
+    "top_k": 5
+  },
+  {
+    "query": "Comment réinstaller Sage Direct ?",
+    "expected_terms": ["sage", "direct"],
+    "top_k": 5
+  },
+  {
+    "query": "Comment corriger un problème de connexion SQL ?",
+    "expected_terms": ["sql"],
+    "top_k": 5
+  }
+]

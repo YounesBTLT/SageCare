@@ -1,0 +1,1 @@
+export function LoadingState() { return <div role="status" className="p-10 text-center text-sm text-slate-500"><span className="inline-block w-5 h-5 border-2 border-blue-200 border-t-blue-600 rounded-full animate-spin mr-2 align-middle" />Chargement…</div>; }

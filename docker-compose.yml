@@ -1,0 +1,88 @@
+services:
+  sagecare-postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${SAGECARE_POSTGRES_DB:-sagecare_db}
+      POSTGRES_USER: ${SAGECARE_POSTGRES_USER:-sagecare_user}
+      POSTGRES_PASSWORD: ${SAGECARE_POSTGRES_PASSWORD:?SAGECARE_POSTGRES_PASSWORD requis}
+    ports:
+      - "${SAGECARE_POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - sagecare_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  sagecare-api:
+    env_file:
+      - path: ./apps/backend/.env
+        required: false
+    build:
+      context: apps/backend/docker-context
+      dockerfile: ../Dockerfile
+      additional_contexts:
+        backend_app: ./apps/backend/app
+        backend_scripts: ./apps/backend/scripts
+        database_layer: ./database
+        shared_python_layer: ./shared/python
+    image: sagecare-api:${APP_VERSION:-0.1.0}
+    restart: unless-stopped
+    environment:
+      APP_NAME: SageCare API
+      APP_VERSION: ${APP_VERSION:-0.1.0}
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      DEBUG: "false"
+      DATABASE_URL: postgresql+psycopg://${SAGECARE_POSTGRES_USER:-sagecare_user}:${SAGECARE_POSTGRES_PASSWORD}@sagecare-postgres:5432/${SAGECARE_POSTGRES_DB:-sagecare_db}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY requis}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-15}
+      REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-7}
+      ATTACHMENTS_STORAGE_PATH: /app/storage/ticket_attachments
+      MAX_ATTACHMENT_SIZE_MB: ${MAX_ATTACHMENT_SIZE_MB:-15}
+      CHROMA_PERSIST_DIRECTORY: /app/data/vector_store/chroma
+      RAG_MANIFEST_PATH: /app/data/vector_store/index_manifest.json
+      SETTINGS_ENCRYPTION_KEY: ${SETTINGS_ENCRYPTION_KEY:-}
+    ports:
+      - "${SAGECARE_API_PORT:-8000}:8000"
+    volumes:
+      - sagecare_attachments_data:/app/storage/ticket_attachments
+      - sagecare_vector_store_data:/app/data/vector_store
+    depends_on:
+      sagecare-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 20s
+
+  frontend:
+    build:
+      context: apps/frontend
+      args:
+        VITE_API_URL: ""
+        VITE_API_PREFIX: /api/v1
+    image: sagecare-frontend:${APP_VERSION:-0.1.0}
+    restart: unless-stopped
+    ports:
+      - "${SAGECARE_FRONTEND_PORT:-5173}:8080"
+    depends_on:
+      sagecare-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  sagecare_postgres_data:
+  sagecare_attachments_data:
+  sagecare_vector_store_data:
+    name: sagecare-vector-store-data
+    external: true

@@ -1,0 +1,4 @@
+import { beforeEach,describe,expect,it,vi } from "vitest";
+import { ticketMessageService } from "@/services/ticketMessageService";
+const response={items:[],page:1,page_size:20,total:0,total_pages:0};
+describe("ticketMessageService",()=>{beforeEach(()=>vi.stubGlobal("fetch",vi.fn().mockResolvedValue(new Response(JSON.stringify(response),{status:200,headers:{"Content-Type":"application/json"}}))));it("appelle la liste paginée dans l’ordre chronologique",async()=>{await ticketMessageService.list("ticket id",{page:2,page_size:20,sort_order:"asc"});expect(String(vi.mocked(fetch).mock.calls[0][0])).toContain("/tickets/ticket%20id/messages?page=2&page_size=20&sort_order=asc")});it("envoie uniquement le contenu et le type",async()=>{await ticketMessageService.create("abc",{content:"Bonjour",message_type:"public"});const [,init]=vi.mocked(fetch).mock.calls[0];expect(JSON.parse(String(init?.body))).toEqual({content:"Bonjour",message_type:"public"})});});

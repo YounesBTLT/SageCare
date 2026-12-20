@@ -1,0 +1,2 @@
+# Dépendances runtime canoniques, également utilisées par l'image Docker.
+-r docker-context/requirements.txt

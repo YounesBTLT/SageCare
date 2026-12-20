@@ -1,0 +1,1 @@
+import type { ReactNode } from "react"; export function Timeline({ children }: { children: ReactNode }) { return <div className="relative space-y-4 before:absolute before:left-3 before:top-0 before:bottom-0 before:w-px before:bg-slate-200">{children}</div>; }

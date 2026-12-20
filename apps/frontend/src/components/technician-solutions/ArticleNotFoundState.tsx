@@ -1,0 +1,2 @@
+import { Link } from "react-router";
+export function ArticleNotFoundState() { return <div className="p-4 sm:p-6"><div className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 text-center max-w-2xl mx-auto mt-6"><h1 className="text-xl font-bold text-slate-800">Solution introuvable</h1><p className="text-sm text-slate-500 mt-2 mb-5">Cette solution n’existe pas ou n’est plus disponible.</p><Link to="/technician/knowledge" className="inline-flex bg-[#1B4F8A] text-white px-5 py-2.5 rounded-xl text-xs font-semibold">Retour aux solutions</Link></div></div>; }

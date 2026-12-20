@@ -1,0 +1,161 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environnements locaux
+.venv/
+venv/
+env/
+
+# Variables, secrets et certificats
+.env
+.env.*
+!.env.example
+credentials*.json
+secrets/
+services/airflow/.env
+*.pem
+*.key
+*.crt
+
+# IDE et systèmes
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Frontend généré
+apps/frontend/node_modules/
+apps/frontend/dist/
+apps/frontend/.vite/
+.pnpm-store/
+coverage/
+build/
+
+# Logs et diagnostics
+*.log
+logs/
+services/airflow/logs/*
+!services/airflow/logs/.gitkeep
+data/logs/
+scraping_debug/
+
+# Données et index générés (conserver seulement la structure)
+data/raw/*
+data/processed/*
+data/vector_store/*
+data/archives/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/vector_store/.gitkeep
+!data/archives/.gitkeep
+
+# Chroma, modèles et caches
+**/chroma/
+*.sqlite3
+.cache/
+huggingface/
+**/.cache/huggingface/
+
+# Docker et temporaires
+*.pid
+*.tmp
+*.temp
+*.bak
+*.old
+*.backup
+*~
+tmp/
+temp/
+
+# Volumes Docker et bases locales
+postgres_data/
+pgdata/
+docker-data/
+volumes/
+
+# Rapports d'import PostgreSQL générés
+database/reports/*.json
+!database/reports/.gitkeep
+
+# Historique local non actif
+cache/*
+!cache/README.md
+
+# Pièces jointes utilisateur
+storage/ticket_attachments/*
+apps/backend/storage/*
+uploads/*
+!storage/ticket_attachments/.gitkeep
+
+# Configurations historiques conservées uniquement en local
+services/airflow/docker-compose.before-*.yml
+apps/backend/Dockerfile.incremental
+
+# Rapports internes de préparation à la publication
+docs/deployment/GITHUB_PREPUBLICATION_AUDIT.md
+
+# Ressources de conception historiques non utilisées par l'application
+apps/frontend/src/components/figma/
+apps/frontend/default_shadcn_theme.css
+
+# Documents de stage, captures, exports et notes locales
+/PASSATION_*.md
+/RappExp/
+/rapport_latex*/
+/documentation/
+/output/
+/docs/report/
+/docs/DATABASE_MIGRATION_*.md
+*.zip
+*.7z
+*.rar
+*.pdf
+*.mp4
+*.mov
+*.dump
+*.sql.gz
+*.db
+*.sqlite
+*.csv
+*.parquet
+*.xlsx
+/storage/*
+!/storage/ticket_attachments/
+/data/*
+!/data/raw/
+!/data/processed/
+!/data/vector_store/
+!/data/archives/
+node_modules/
+dist/
+*.tsbuildinfo
+.envrc
+*.env
+*.env.local
+*.pfx
+*.p12
+*.jks
+*.kdbx
+*.token
+.npmrc
+.pypirc
+.netrc
+id_rsa*
+id_ed25519*
+*service-account*.json
+*credentials*.json
+*.local.json
+*.local.yml
+*.swp
+/docs/troubleshooting/*_AUDIT.md
+/docs/troubleshooting/*_ANALYSIS.md
+/docs/architecture/REORGANIZATION_PLAN.md

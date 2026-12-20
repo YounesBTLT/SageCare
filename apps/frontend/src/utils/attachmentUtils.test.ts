@@ -1,0 +1,4 @@
+import { describe,expect,it } from "vitest";
+import { MAX_ATTACHMENT_SIZE_BYTES,formatFileSize,validateAttachment } from "@/utils/attachmentUtils";
+function sizedFile(size:number){const file=new File(["x"],"capture.png",{type:"image/png"});Object.defineProperty(file,"size",{value:size});return file}
+describe("attachmentUtils",()=>{it.each([[0,"0 o"],[1024,"1 Ko"],[1048576,"1 Mo"],[null,"Taille inconnue"],[-1,"Taille inconnue"]] as const)("formate %s",(value,label)=>expect(formatFileSize(value)).toBe(label));it("refuse une extension interdite",()=>expect(validateAttachment(new File(["x"],"virus.exe"))).toMatch(/type/));it.each([1*1024*1024,Math.round(1.1*1024*1024),14*1024*1024,15*1024*1024])("accepte %s octets",size=>expect(validateAttachment(sizedFile(size))).toBeNull());it.each([MAX_ATTACHMENT_SIZE_BYTES+1,16*1024*1024])("refuse %s octets",size=>expect(validateAttachment(sizedFile(size))).toMatch(/15 Mo/))});

@@ -1,0 +1,3 @@
+import type { ReactNode } from "react";
+import { Construction } from "lucide-react";
+export function PlaceholderPage({ title, description, children }: { title: string; description: string; children?: ReactNode }) { return <div className="p-4 sm:p-6"><div className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-12 text-center max-w-2xl mx-auto mt-6"><div className="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-4"><Construction size={21} className="text-[#1B4F8A]" /></div><h1 className="text-xl font-bold text-slate-800">{title}</h1><p className="text-sm text-slate-500 mt-2">{description}</p>{children}</div></div>; }
