@@ -1,48 +1,16 @@
-# Backend FastAPI SageCare
+# API SageCare
 
-API FastAPI de SageCare : consultation des articles et authentification JWT.
+FastAPI expose les routes métier sous `/api/v1`. La [documentation interactive](http://localhost:8000/docs) décrit les schémas et les réponses de la version en cours d’exécution.
 
-L’assistant RAG authentifié réutilise l’index Chroma canonique et le modèle
-d’embedding multilingue 384 dimensions. Il expose `POST /api/v1/rag/query` et
-reste désactivé tant que le fournisseur LLM n’est pas configuré. Voir
-[la documentation RAG](../docs/RAG_BACKEND_FRONTEND_INTEGRATION.md).
-La configuration du fournisseur Gemini avec le SDK officiel `google-genai` est
-décrite dans [docs/GEMINI_CONFIGURATION.md](../docs/GEMINI_CONFIGURATION.md).
+| Domaine | Responsabilité |
+|---|---|
+| Authentification | Sessions, renouvellement des jetons et contrôle des rôles |
+| Tickets | Affectation, priorités, statuts, résolution et historique |
+| Échanges | Messages, notes internes, pièces jointes et notifications |
+| Connaissances | Recherche dans les articles PostgreSQL et assistant RAG avec sources |
+| Administration | Gestion des utilisateurs, paramètres et journal d’audit |
 
-La première gestion complète des tickets est documentée dans
-[docs/TICKETS.md](../docs/TICKETS.md). Elle comprend création client, visibilité
-par rôle, affectation, transitions, priorité, résolution, fermeture, pagination
-et filtres, sans suppression physique.
-
-Les conversations, notes internes et la piste d'audit sont documentées dans
-[docs/TICKET_MESSAGES_AND_HISTORY.md](../docs/TICKET_MESSAGES_AND_HISTORY.md).
-Chaque action importante et son événement d'audit partagent une transaction
-unique. Les notes internes sont filtrées côté serveur et ne sont jamais envoyées
-aux clients.
-
-Les uploads sécurisés et le stockage persistant sont documentés dans
-[docs/TICKET_ATTACHMENTS.md](../docs/TICKET_ATTACHMENTS.md). Les binaires sont
-conservés dans le volume Docker `sagecare_attachments_data`; PostgreSQL ne stocke
-que les métadonnées. Les chemins sont générés par UUID, la taille est contrôlée
-pendant l'écriture et les fichiers internes sont filtrés côté serveur.
-
-## État de cette première tranche
-
-Fonctionnalités disponibles :
-
-- configuration validée par variables d’environnement ;
-- réutilisation de SQLAlchemy 2.x, psycopg 3 et du modèle `database.models.SageArticle` ;
-- santé de l’API et de PostgreSQL ;
-- liste paginée et filtrée des articles ;
-- lecture par `article_uid` ;
-- recherche textuelle PostgreSQL avec `ILIKE` ;
-- documentation Swagger/ReDoc ;
-- tests API isolés et test d’intégration PostgreSQL optionnel.
-
-L'authentification comprend login, access/refresh JWT, rotation, révocation,
-logout global, profil courant et contrôle de rôles. Voir
-[la documentation d'authentification](../docs/AUTHENTICATION.md). Les tickets,
-MFA, récupération de mot de passe et connexion frontend complète restent hors périmètre.
+Pour commencer, suivre le [guide d’installation](../../README.md#configuration). Consulter le [pipeline documentaire](../../services/knowledge_pipeline/README.md) pour préparer l’index. La configuration du fournisseur de modèle figure dans [le modèle d’environnement](.env.example).
 
 ## Structure
 
@@ -341,12 +309,6 @@ GET /api/v1/sage-articles/{article_uid}
 GET /api/v1/sage-articles/search?q=index
 ```
 
-## Prochaines étapes
+## Notifications internes
 
-1. créer les modèles de tickets, statuts et priorités ;
-2. créer leurs migrations ;
-3. appliquer les permissions client, technicien et admin ;
-4. créer les premières routes de gestion des tickets.
-# Notifications internes
-
-SageCare persiste les notifications importantes des tickets dans PostgreSQL : création, affectation, messages, notes internes (support uniquement), changements de statut, pièces jointes et priorité critique. Les routes protégées `/api/v1/notifications` fournissent liste, compte non lu, lecture et archivage logique. Chaque compte voit exclusivement ses propres notifications. Voir `docs/NOTIFICATIONS.md` pour les déclencheurs, permissions, tests et limites (pas encore d’email, push ou temps réel).
+SageCare persiste les notifications importantes des tickets dans PostgreSQL : création, affectation, messages, notes internes (support uniquement), changements de statut, pièces jointes et priorité critique. Les routes protégées `/api/v1/notifications` fournissent liste, compte non lu, lecture et archivage logique. Chaque compte voit exclusivement ses propres notifications.
