@@ -1,3 +1,4 @@
+import {actionLabel,reportAction} from "./actionFeedback";
 import type { LoginResponse } from "@/types/auth";
 
 // Une valeur vide signifie « même origine » (déploiement derrière Nginx).
@@ -74,6 +75,24 @@ async function rawRequest<T>(
 }
 
 export async function apiRequest<T>(
+  path: string,
+  init: RequestInit = {},
+  options: { public?: boolean; retry401?: boolean; timeoutMs?: number } = {},
+): Promise<T> {
+  const label = actionLabel(path, init.method);
+  if (!label) return requestWithRetry<T>(path, init, options);
+  reportAction(label, "start");
+  try {
+    const result = await requestWithRetry<T>(path, init, options);
+    reportAction(label, "success");
+    return result;
+  } catch (error) {
+    reportAction(label, "error");
+    throw error;
+  }
+}
+
+async function requestWithRetry<T>(
   path: string,
   init: RequestInit = {},
   options: { public?: boolean; retry401?: boolean; timeoutMs?: number } = {},

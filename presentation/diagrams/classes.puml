@@ -1,0 +1,41 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam ArrowFontSize 18
+skinparam ArrowColor #715524
+skinparam BackgroundColor white
+skinparam BorderColor #947234
+skinparam sequenceParticipantBackgroundColor #FFF3D8
+skinparam ClassBackgroundColor #FFF9ED
+skinparam usecaseBackgroundColor #FFF9ED
+skinparam classAttributeIconSize 0
+hide methods
+skinparam nodesep 135
+skinparam ranksep 95
+hide circle
+class User {
+ id : int
+ email : str
+ role : UserRole
+}
+class Ticket {
+ reference : str
+ status : TicketStatus
+ priority : TicketPriority
+ resolution_summary : str [0..1]
+}
+class TicketMessage {
+ content : str
+ author_id : int
+}
+class TicketHistory {
+ event_type : TicketHistoryEventType
+ is_public : bool
+}
+User "1" -right- "0..*" Ticket : opens
+User "0..1" -- "0..*" Ticket : handles
+Ticket "1" -down- "0..*" TicketHistory : records
+Ticket "1" -right- "0..*" TicketMessage : contains
+User "1" -- "0..*" TicketMessage : writes
+@enduml

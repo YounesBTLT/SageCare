@@ -1,1 +1,23 @@
-import { AlertTriangle } from "lucide-react"; export function ErrorState({ message = "Une erreur est survenue", onRetry }: { message?: string; onRetry?:()=>void }) { return <div role="alert" className="p-6 rounded-2xl border border-red-200 bg-red-50 text-sm text-red-700 flex items-center gap-2"><AlertTriangle size={18} /><span className="flex-1">{message}</span>{onRetry&&<button type="button" onClick={onRetry} className="font-semibold underline">Réessayer</button>}</div>; }
+import { Button, Notice } from "./Primitives";
+export function ErrorState({
+  message = "Une erreur est survenue",
+  onRetry,
+}: {
+  message?: string;
+  onRetry?: () => void;
+}) {
+  return (
+    <Notice
+      tone="error"
+      action={
+        onRetry && (
+          <Button variant="quiet" onClick={onRetry}>
+            Réessayer
+          </Button>
+        )
+      }
+    >
+      {message}
+    </Notice>
+  );
+}

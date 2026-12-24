@@ -1,11 +1,82 @@
-import { useState } from "react";
-import { Outlet } from "react-router";
+import { useState, useRef, useEffect } from "react";
+import { Outlet, useLocation } from "react-router";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Topbar } from "@/components/layout/Topbar";
 import type { UserRole } from "@/types/user";
 
-export function RoleLayout({ role }: { role: UserRole }) { const [collapsed, setCollapsed] = useState(false); const [mobileOpen, setMobileOpen] = useState(false); return <div className="flex h-dvh max-w-full bg-[#F4F6FA] overflow-hidden">
-  <div className="hidden lg:block"><Sidebar role={role} collapsed={collapsed} onToggle={() => setCollapsed(value => !value)} /></div>
-  {mobileOpen && <div className="fixed inset-0 z-50 lg:hidden"><button type="button" aria-label="Fermer le menu" className="absolute inset-0 bg-slate-950/45" onClick={() => setMobileOpen(false)} /><div className="relative h-full w-fit"><Sidebar role={role} collapsed={false} mobile onToggle={() => undefined} onClose={() => setMobileOpen(false)} /></div></div>}
-  <div className="flex-1 flex flex-col min-w-0 overflow-hidden"><Topbar role={role} onOpenMenu={() => setMobileOpen(true)} /><main id="main-content" className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden"><Outlet /></main></div>
-</div>; }
+export function RoleLayout({ role }: { role: UserRole }) {
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem("sagecare.rail") === "compact";
+    } catch {
+      return false;
+    }
+  });
+  const { pathname } = useLocation();
+  const content = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const node = content.current;
+    if (
+      !node ||
+      !node.animate ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const animation = node.animate([{ opacity: 0.75 }, { opacity: 1 }], {
+      duration: 150,
+      easing: "ease-out",
+    });
+    return () => animation.cancel();
+  }, [pathname]);
+  const drawer = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const close = () => {
+      if (window.innerWidth >= 1024) drawer.current?.close();
+    };
+    window.addEventListener("resize", close);
+    return () => window.removeEventListener("resize", close);
+  }, []);
+  function toggle() {
+    setCollapsed(!collapsed);
+    try {
+      localStorage.setItem("sagecare.rail", collapsed ? "full" : "compact");
+    } catch {}
+  }
+  return (
+    <div className="sc-app flex h-dvh max-w-full overflow-hidden">
+      <a className="sc-skip" href="#main-content">
+        Aller au contenu
+      </a>
+      <div className="hidden lg:block">
+        <Sidebar role={role} collapsed={collapsed} onToggle={toggle} />
+      </div>
+      <dialog
+        className="sc-drawer"
+        aria-label="Navigation"
+        ref={drawer}
+        onClick={(e) => {
+          if (e.target === drawer.current) drawer.current.close();
+        }}
+      >
+        <Sidebar
+          mobile
+          role={role}
+          collapsed={false}
+          onToggle={toggle}
+          onClose={() => drawer.current?.close()}
+        />
+      </dialog>
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <Topbar role={role} onOpenMenu={() => drawer.current?.showModal()} />
+        <main
+          ref={content}
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden"
+        >
+          <Outlet />
+        </main>
+      </div>
+    </div>
+  );
+}

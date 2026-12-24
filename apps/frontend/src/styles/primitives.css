@@ -1,0 +1,363 @@
+/* Shared components and visual states */
+.ds-button,
+.ds-field {
+  min-height: var(--control-height);
+  border: 1px solid var(--field-line);
+  border-radius: var(--corner-control);
+  font: 500 0.875rem/1.45 var(--font-ui);
+  background: var(--paper);
+  color: var(--ink);
+  padding: var(--space-2) var(--space-3);
+}
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-weight: 600;
+}
+.ds-button:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: var(--focus);
+}
+.ds-button:is([data-variant="primary"], [aria-pressed="true"]) {
+  background: var(--action);
+  color: white;
+  border-color: var(--action);
+}
+.ds-button:is([data-variant="primary"], [aria-pressed="true"]):hover:not(
+    :disabled
+  ) {
+  background: var(--action-hover);
+}
+.ds-button[data-variant="danger"] {
+  color: white;
+  background: var(--critical);
+  border-color: transparent;
+}
+.ds-button[data-variant="danger"]:hover:not(:disabled) {
+  background: #b91c1c;
+}
+.ds-button[data-variant="quiet"] {
+  background: transparent;
+  border-color: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ds-button[data-variant="quiet"]:hover:not(:disabled) {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.ds-busy {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ds-busy {
+    animation: ds-spin 0.85s linear infinite;
+  }
+}
+@keyframes ds-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.ds-field {
+  min-width: 0;
+  width: 100%;
+}
+.ds-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--corner-panel);
+  background: var(--paper);
+  box-shadow: var(--shadow-panel);
+  padding: var(--space-5);
+}
+.ds-notice {
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  background: var(--wash);
+  color: var(--link);
+  border-radius: var(--corner-panel);
+  font-size: 0.875rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+.ds-notice > div {
+  flex: 1 1 12rem;
+  overflow-wrap: anywhere;
+}
+.ds-notice[data-tone="error"],
+.sc-state[data-status="cancelled"] {
+  color: var(--critical-fg);
+  background: var(--critical-bg);
+}
+.ds-notice[data-tone="success"],
+.sc-state[data-status="resolved"],
+.tk-queue .tk-notice {
+  color: var(--success-fg);
+  background: var(--success-bg);
+}
+.ds-notice[data-tone="warning"],
+.sc-state[data-status="waiting_client"] {
+  color: var(--warning-fg);
+  background: var(--warning-bg);
+}
+.sc-state[data-status="in_progress"] {
+  color: var(--progress-fg);
+  background: var(--progress-bg);
+}
+.sc-state[data-status="closed"] {
+  color: var(--neutral-fg);
+  background: var(--neutral-bg);
+}
+.sc-priority[data-priority="critical"] {
+  color: var(--critical-fg);
+}
+.sc-priority[data-priority="high"] {
+  color: var(--warning-fg);
+}
+.sc-rail {
+  background: var(--navigation);
+  border-color: var(--navigation);
+  --focus: var(--nav-indicator);
+}
+.sc-rail .sc-brand,
+.sc-rail > div:last-child .truncate.text-white {
+  color: white;
+}
+.sc-rail .sc-nav-title,
+.sc-rail nav a,
+.sc-rail button,
+.sc-rail > div:last-child .text-blue-200 {
+  color: var(--nav-text);
+}
+.sc-rail .sc-nav-title {
+  font-size: var(--size-caption);
+  letter-spacing: 0.04em;
+}
+.sc-rail nav a:hover,
+.sc-rail button:hover {
+  background: #1e293b;
+  color: white;
+}
+.sc-rail nav a[aria-current] {
+  background: var(--nav-active);
+  color: white;
+  box-shadow: inset 3px 0 var(--nav-indicator);
+}
+.sc-rail nav a[aria-current] svg {
+  color: var(--nav-indicator);
+}
+.sc-rail > div:last-child {
+  border-color: #334155;
+}
+.sc-rail nav a:focus-visible {
+  outline-offset: -3px;
+}
+#main-content
+  :is(
+    input:not([type="checkbox"], [type="radio"], [type="file"]),
+    textarea,
+    select
+  ).border,
+.tk-queue :is(.tk-search, select),
+.sc-knowledge .ds-search {
+  border-color: var(--field-line);
+}
+#main-content :is(input, textarea, select).border:focus-visible,
+.ds-search:focus-within,
+.tk-search:focus-within,
+.sc-login input.border:focus-visible {
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px;
+}
+.ds-search {
+  background: var(--paper);
+  color: var(--muted);
+  border-radius: var(--corner-control);
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--space-4);
+  gap: var(--space-3);
+}
+.ds-search input.ds-field {
+  border: 0;
+  padding: var(--space-3) 0;
+  outline: none !important;
+}
+.ds-search kbd {
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 7px;
+  white-space: nowrap;
+  font: 500 var(--size-caption) var(--font-ui);
+}
+.ds-filters .ds-button {
+  font-size: var(--size-label);
+}
+.ds-article {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  transition:
+    border-color var(--time-fast),
+    box-shadow var(--time-panel);
+}
+.ds-article:is(:hover, :focus-within) {
+  box-shadow: var(--shadow-float);
+  border-color: var(--link);
+}
+.ds-article h3 {
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.015em;
+}
+.ds-article a {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 600;
+  color: var(--link);
+  font-size: var(--size-label);
+}
+.ds-article a:hover {
+  text-decoration: underline;
+}
+.ds-article time {
+  font-size: var(--size-caption);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.ds-article footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-3);
+}
+.ds-tag {
+  padding: 4px 10px;
+  font-size: var(--size-caption);
+  color: var(--link);
+  background: var(--wash);
+  border-radius: var(--corner-pill);
+  font-weight: 600;
+}
+.sc-app :is(button, a.sc-icon) {
+  min-inline-size: 24px;
+  min-block-size: 24px;
+}
+.sc-app :is(button, a, input, select, textarea) {
+  scroll-margin: var(--space-3);
+}
+@media (max-width: 640px) {
+  .ds-search kbd {
+    display: none;
+  }
+  .ds-field {
+    font-size: 1rem;
+  }
+  .ds-filters .ds-button {
+    flex: auto;
+  }
+}
+@media (forced-colors: active) {
+  .ds-button[aria-pressed="true"],
+  .sc-rail nav a[aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+
+.sc-article-detail {
+  overflow-wrap: anywhere;
+}
+.sc-article-detail > header {
+  border-bottom: 1px solid var(--line);
+  background: var(--canvas);
+}
+.sc-article-detail > header h1 {
+  color: var(--ink);
+  font-size: clamp(1.125rem, 2.3vw, 1.625rem);
+  line-height: 1.35;
+  margin: 0;
+}
+.sc-article-detail :is(pre, code) {
+  white-space: pre-wrap;
+}
+.sc-article-detail .ds-tag {
+  white-space: normal;
+}
+.ds-article h3 {
+  text-wrap: pretty;
+}
+@media (max-width: 380px) {
+  .sc-top .sc-crumb {
+    display: none;
+  }
+  .sc-top .sc-finder {
+    margin-inline-start: auto;
+  }
+  .tk-queue .tk-search input {
+    font-size: 1rem;
+  }
+}
+
+/* Keep file inputs accessible when the visible trigger is a label. */
+.tk-drop:has(input[type="file"]:focus-visible),
+label:has(> input[type="file"].sr-only:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: var(--corner-control);
+}
+.sc-audit td button {
+  min-height: 36px;
+  min-width: 36px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--corner-control);
+  color: var(--link);
+}
+.sc-audit td button:is(:hover, [aria-expanded="true"]) {
+  background: var(--wash);
+}
+.sc-audit pre {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  #main-content table.sc-audit tr {
+    gap: var(--space-2) var(--space-3);
+  }
+  #main-content
+    table.sc-audit
+    td:is(:nth-child(4), :nth-child(5), :nth-child(6)) {
+    width: 100%;
+    white-space: normal;
+  }
+  #main-content table.sc-audit td:nth-child(2) {
+    width: auto;
+    flex: 1 1 60%;
+  }
+  #main-content table.sc-audit td[colspan] {
+    white-space: normal;
+    min-width: 0;
+  }
+  #main-content table.sc-audit td:nth-child(5) div {
+    max-width: none;
+    white-space: normal;
+  }
+}

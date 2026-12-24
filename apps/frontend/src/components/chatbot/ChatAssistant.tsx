@@ -56,7 +56,7 @@ export function ChatAssistant({
 
   return (
     <div className="flex h-full overflow-hidden">
-      <div className="flex-1 flex flex-col overflow-hidden bg-[#F4F6FA]">
+      <div className="flex-1 flex flex-col overflow-hidden bg-background">
         <ChatHeader />
         <ChatMessageList
           messages={messages}

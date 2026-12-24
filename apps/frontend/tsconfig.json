@@ -21,5 +21,6 @@
       "@/*": ["src/*"]
     }
   },
-  "include": ["src/components/tickets/TicketDetailView.tsx"]
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts","src/**/*.test.tsx"]
 }

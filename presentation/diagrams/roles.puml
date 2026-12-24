@@ -1,0 +1,32 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam ArrowFontSize 18
+skinparam ArrowColor #715524
+skinparam BackgroundColor white
+skinparam BorderColor #947234
+skinparam sequenceParticipantBackgroundColor #FFF3D8
+skinparam ClassBackgroundColor #FFF9ED
+skinparam usecaseBackgroundColor #FFF9ED
+skinparam classAttributeIconSize 0
+left to right direction
+actor Client as C
+actor Technician as T
+actor Administrator as A
+rectangle SageCare {
+ (Create and track a ticket) as U
+ (Consult the assistant) as R
+ (Take an open ticket) as W
+ (Record a resolution) as S
+ (Assign a technician) as B
+ (Manage users and review logs) as L
+}
+C -- U
+C -- R
+T -- R
+T -- W
+T -- S
+A -- B
+A -- L
+@enduml

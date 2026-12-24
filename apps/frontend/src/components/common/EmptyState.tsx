@@ -1,1 +1,17 @@
-import { Inbox } from "lucide-react"; export function EmptyState({ message = "Aucun résultat" }: { message?: string }) { return <div className="p-10 text-center text-sm text-slate-500"><Inbox className="mx-auto mb-3 text-slate-300" /><p>{message}</p></div>; }
+import { Inbox } from "lucide-react";
+import type { ReactNode } from "react";
+export function EmptyState({
+  message = "Aucun résultat",
+  action,
+}: {
+  message?: string;
+  action?: ReactNode;
+}) {
+  return (
+    <div className="sc-empty">
+      <Inbox size={38} strokeWidth={1.6} aria-hidden="true" />
+      <p role="status">{message}</p>
+      {action}
+    </div>
+  );
+}

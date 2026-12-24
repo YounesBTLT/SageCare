@@ -1,0 +1,29 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam ArrowFontSize 18
+skinparam ArrowColor #715524
+skinparam BackgroundColor white
+skinparam BorderColor #947234
+skinparam sequenceParticipantBackgroundColor #FFF3D8
+skinparam ClassBackgroundColor #FFF9ED
+skinparam usecaseBackgroundColor #FFF9ED
+skinparam classAttributeIconSize 0
+actor Client
+participant "React form" as UI
+participant FastAPI as API
+participant ticket_service as S
+database PostgreSQL as DB
+Client -> UI : Submit issue details
+UI -> API : POST /api/v1/tickets
+API -> S : create_ticket(session, actor, values)
+S -> S : Check client role
+S -> DB : Get next reference number
+S -> DB : Insert OPEN ticket with MEDIUM priority
+S -> DB : Record creation and notifications
+S -> DB : Commit
+S --> API : Ticket
+API --> UI : 201 Created, TicketRead
+UI --> Client : Display ticket reference
+@enduml

@@ -1,0 +1,29 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 20
+skinparam ArrowFontSize 18
+skinparam ArrowColor #715524
+skinparam BackgroundColor white
+skinparam BorderColor #947234
+skinparam sequenceParticipantBackgroundColor #FFF3D8
+skinparam ClassBackgroundColor #FFF9ED
+skinparam usecaseBackgroundColor #FFF9ED
+skinparam classAttributeIconSize 0
+actor Technician as T
+participant "API /tickets/{id}" as A
+participant ticket_service as S
+database PostgreSQL as D
+T -> A : POST /take
+A -> S : take_ticket()
+S -> D : Lock ticket and assign technician
+T -> A : PATCH /status (IN_PROGRESS)
+A -> S : change_status()
+S -> D : Save status and history
+T -> A : POST /resolve (summary)
+A -> S : change_status(RESOLVED)
+S -> S : Check assignee, transition and summary
+S -> D : Store resolution, history and notifications
+S --> A : Updated ticket
+A --> T : 200 OK, TicketRead
+@enduml

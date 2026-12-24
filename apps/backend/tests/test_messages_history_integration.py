@@ -33,7 +33,10 @@ def test_messages_visibility_history_and_atomicity(monkeypatch) -> None:
     app.dependency_overrides[get_db] = override
     try:
         with TestClient(app) as client:
-            created = client.post("/api/v1/tickets", headers=headers("client"), json={"title":"Incident de paie", "description":"Le calcul de paie produit une erreur bloquante.", "priority":"medium"})
+            payload = {"title": "Incident de paie", "description": "Le calcul de paie produit une erreur bloquante."}
+            rejected = client.post("/api/v1/tickets", headers=headers("client"), json={**payload, "priority": "medium"})
+            assert rejected.status_code == 422
+            created = client.post("/api/v1/tickets", headers=headers("client"), json=payload)
             assert created.status_code == 201
             ticket_id = created.json()["public_id"]
             message = client.post(f"/api/v1/tickets/{ticket_id}/messages", headers=headers("client"), json={"content":"Voici le message affiché.", "message_type":"public"})

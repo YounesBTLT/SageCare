@@ -1,3 +1,78 @@
+import { Button, Input } from "../common/Primitives";
 import { Search } from "lucide-react";
-const products=["","Sage 100","Sage Comptabilité","Sage X3","Sage Paie","Sage FRP"];
-export function SolutionSearchHero({search,product,typeDocument,onSearchChange,onProductChange,onTypeDocumentChange}:{search:string;product:string;typeDocument:string;onSearchChange:(value:string)=>void;onProductChange:(value:string)=>void;onTypeDocumentChange:(value:string)=>void}){return <><section className="bg-gradient-to-br from-[#1B4F8A] to-[#2558A8] rounded-2xl p-8 text-white text-center"><h1 className="text-2xl font-bold mb-2">Base de connaissances Sage</h1><p className="text-blue-200 text-sm mb-6">Documentation technique, guides de résolution et procédures Sage/ERP</p><div className="max-w-2xl mx-auto bg-white rounded-2xl flex shadow-lg overflow-hidden"><div className="flex items-center px-4"><Search size={17} className="text-slate-400"/></div><label htmlFor="solution-search" className="sr-only">Rechercher dans la base de connaissances</label><input id="solution-search" value={search} onChange={e=>onSearchChange(e.target.value)} placeholder="Rechercher dans la base de connaissances…" className="flex-1 py-3.5 text-xs text-slate-700 focus:outline-none"/></div></section><div className="flex flex-wrap gap-2 items-center">{products.map(item=><button type="button" key={item||"all"} onClick={()=>onProductChange(item)} className={`text-xs px-3 py-1.5 rounded-xl border ${product===item?"bg-[#1B4F8A] text-white border-[#1B4F8A]":"bg-white text-slate-600 border-slate-200"}`}>{item||"Tous les produits"}</button>)}<select aria-label="Type de document" value={typeDocument} onChange={e=>onTypeDocumentChange(e.target.value)} className="text-xs px-3 py-1.5 rounded-xl border border-slate-200 bg-white"><option value="">Tous les types</option><option value="erreur_solution">Erreur et solution</option></select></div></>}
+const products = [
+  "",
+  "Sage 100",
+  "Sage Comptabilité",
+  "Sage X3",
+  "Sage Paie",
+  "Sage FRP",
+];
+export function SolutionSearchHero({
+  search,
+  product,
+  typeDocument,
+  onSearchChange,
+  onProductChange,
+  onTypeDocumentChange,
+}: {
+  search: string;
+  product: string;
+  typeDocument: string;
+  onSearchChange: (value: string) => void;
+  onProductChange: (value: string) => void;
+  onTypeDocumentChange: (value: string) => void;
+}) {
+  return (
+    <>
+      <section className="sc-knowledge bg-white border rounded-2xl p-5 sm:p-8">
+        <h1 className="text-2xl font-bold mb-2">Base de connaissances Sage</h1>
+        <p className="text-slate-500 text-sm mb-6">
+          Documentation technique, guides de résolution et procédures Sage/ERP
+        </p>
+        <div className="ds-search">
+          <div className="flex items-center">
+            <Search size={17} className="text-slate-400" />
+          </div>
+          <label htmlFor="solution-search" className="sr-only">
+            Rechercher dans la base de connaissances
+          </label>
+          <Input
+            type="search"
+            aria-keyshortcuts="Control+/ Meta+/"
+            id="solution-search"
+            value={search}
+            onChange={(e) => onSearchChange(e.target.value)}
+            placeholder="Rechercher dans la base de connaissances…"
+          />{" "}
+          <kbd aria-hidden="true">Ctrl /</kbd>
+        </div>
+      </section>
+      <div
+        role="group"
+        aria-label="Filtres des articles"
+        className="ds-filters flex flex-wrap gap-2 items-center"
+      >
+        {products.map((item) => (
+          <Button
+            aria-pressed={product === item}
+            type="button"
+            key={item || "all"}
+            onClick={() => onProductChange(item)}
+          >
+            {item || "Tous les produits"}
+          </Button>
+        ))}
+        <select
+          aria-label="Type de document"
+          value={typeDocument}
+          onChange={(e) => onTypeDocumentChange(e.target.value)}
+          className="text-xs px-3 py-1.5 rounded-xl border border-slate-200 bg-white"
+        >
+          <option value="">Tous les types</option>
+          <option value="erreur_solution">Erreur et solution</option>
+        </select>
+      </div>
+    </>
+  );
+}
