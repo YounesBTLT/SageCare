@@ -159,6 +159,24 @@ Services accessibles :
 
 Vérifier la connexion de bout en bout via [le diagnostic PostgreSQL](http://localhost:5173/api/v1/health/database). Le champ `status` doit valoir `ok`. Le [diagnostic RAG](http://localhost:8000/api/v1/health/rag) peut indiquer `degraded` tant que l’assistant est désactivé.
 
+### Restaurer les articles depuis un CSV
+
+Après les migrations, sur une base neuve, placer la sauvegarde dans
+`data/processed/sage_articles_rag.csv`. Depuis la racine du dépôt, exécuter les commandes suivantes.
+
+```powershell
+docker compose cp data/processed/sage_articles_rag.csv sagecare-postgres:/tmp/sage_articles_rag.csv
+docker compose cp database/scripts/restore_articles.sql sagecare-postgres:/tmp/restore_articles.sql
+docker compose exec -T sagecare-postgres sh -c 'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" -f /tmp/restore_articles.sql'
+docker compose exec -T sagecare-postgres sh -c 'psql -X -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT count(*) FROM public.sage_articles"'
+```
+
+La sauvegarde de décembre 2026 contient 418 articles. La colonne `id` du CSV
+contient l’identifiant documentaire utilisé par le pipeline RAG et `postgres_id`
+conserve la clé primaire de PostgreSQL. La restauration conserve aussi les dates
+et les champs vides. Un conflit de clé annule l’import. Pour reconstruire
+l’index de recherche à partir du CSV, reprendre le pipeline à l’étape de découpage.
+
 ### Journaux
 
 ```powershell
