@@ -159,3 +159,5 @@ id_ed25519*
 /docs/troubleshooting/*_AUDIT.md
 /docs/troubleshooting/*_ANALYSIS.md
 /docs/architecture/REORGANIZATION_PLAN.md
+
+!/data/processed/sage_articles_rag.csv

@@ -161,8 +161,7 @@ Vérifier la connexion de bout en bout via [le diagnostic PostgreSQL](http://loc
 
 ### Restaurer les articles depuis un CSV
 
-Après les migrations, sur une base neuve, placer la sauvegarde dans
-`data/processed/sage_articles_rag.csv`. Depuis la racine du dépôt, exécuter les commandes suivantes.
+Le dépôt inclut [le CSV des 418 articles](data/processed/sage_articles_rag.csv). Après les migrations, sur une base neuve, exécuter les commandes suivantes depuis la racine du dépôt.
 
 ```powershell
 docker compose cp data/processed/sage_articles_rag.csv sagecare-postgres:/tmp/sage_articles_rag.csv
